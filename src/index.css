@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@theme {
+  --color-vapor-pink: #ff2a6d;
+  --color-vapor-cyan: #05d9e8;
+  --color-vapor-purple: #7b2cbf;
+  --color-vapor-dark: #0a0015;
+  --color-vapor-glass: rgba(20, 0, 40, 0.6);
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+body {
+  background-color: #05000a;
+  color: #fff;
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+}
+
+.scanlines {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0) 50%,
+    rgba(0, 0, 0, 0.3) 50%,
+    rgba(0, 0, 0, 0.3)
+  );
+  background-size: 100% 4px;
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  opacity: 0.8;
+}
+
+.glass-panel {
+  background: var(--color-vapor-glass);
+  backdrop-filter: blur(12px);
+  border: 2px solid rgba(255, 42, 109, 0.4);
+  box-shadow: 0 0 25px rgba(123, 44, 191, 0.5), inset 0 0 15px rgba(5, 217, 232, 0.1);
+  border-radius: 12px;
+}
+
+.tactile-btn {
+  background: linear-gradient(to bottom, #ff2a6d, #b31046);
+  border: 1px solid #ff5e91;
+  box-shadow: 0 6px 0 #6e0024, 0 10px 20px rgba(255, 42, 109, 0.6);
+  transition: all 0.1s ease;
+  text-transform: uppercase;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: white;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+}
+
+.tactile-btn:active {
+  transform: translateY(6px);
+  box-shadow: 0 0 0 #6e0024, 0 2px 5px rgba(255, 42, 109, 0.6);
+}
+
+.tactile-btn:disabled {
+  background: linear-gradient(to bottom, #4a1f30, #2b0b18);
+  border-color: #5c293c;
+  box-shadow: 0 6px 0 #12030a;
+  color: #8c5b6f;
+  transform: translateY(0);
+}
+
+.tactile-btn:disabled:active {
+  transform: translateY(0);
+  box-shadow: 0 6px 0 #12030a;
+}
+
+.grid-floor {
+  position: fixed;
+  bottom: -20vh;
+  left: -50vw;
+  right: -50vw;
+  height: 70vh;
+  background-image: 
+    linear-gradient(rgba(5, 217, 232, 0.8) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(5, 217, 232, 0.8) 2px, transparent 2px);
+  background-size: 50px 50px;
+  background-position: center top;
+  transform: perspective(600px) rotateX(75deg);
+  z-index: -1;
+  opacity: 0.6;
+  box-shadow: inset 0 100px 100px #05000a;
+}
+
+.sun {
+  position: fixed;
+  bottom: 10vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 400px;
+  height: 400px;
+  background: linear-gradient(to bottom, #ffeb3b, #ff2a6d);
+  border-radius: 50%;
+  z-index: -2;
+  box-shadow: 0 0 100px #ff2a6d, 0 0 200px #ff2a6d;
+}
+
+/* Sun cutouts effect */
+.sun::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 10px,
+    #05000a 10px,
+    #05000a 20px
+  );
+}
+
+.crt-flicker {
+  animation: flicker 0.15s infinite;
+}
+
+@keyframes flicker {
+  0% { opacity: 0.95; }
+  50% { opacity: 1; }
+  100% { opacity: 0.98; }
+}
+
+.dial-container {
+  background: linear-gradient(145deg, #1f012b, #0d0016);
+  border: 4px solid #3d0a4f;
+  box-shadow: 
+    -5px -5px 15px rgba(255, 255, 255, 0.05),
+    5px 5px 15px rgba(0, 0, 0, 0.8),
+    inset 0 0 30px rgba(5, 217, 232, 0.2);
+  border-radius: 50%;
+  position: relative;
+}
+
+.dial-pointer {
+  transform-origin: bottom center;
+  transition: transform 1.5s cubic-bezier(0.2, 1, 0.3, 1.2);
+}
+
+.neon-text-pink {
+  color: #ff2a6d;
+  text-shadow: 0 0 5px #ff2a6d, 0 0 10px #ff2a6d, 0 0 20px #ff2a6d;
+}
+
+.neon-text-cyan {
+  color: #05d9e8;
+  text-shadow: 0 0 5px #05d9e8, 0 0 10px #05d9e8, 0 0 20px #05d9e8;
+}
+
+.input-tactile {
+  background: rgba(0, 0, 15, 0.8);
+  border: 2px inset #ff2a6d;
+  color: #05d9e8;
+  font-family: var(--font-mono);
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8), inset 0 0 10px rgba(255, 42, 109, 0.2);
+}
+.input-tactile:focus {
+  outline: none;
+  border-color: #05d9e8;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.9), inset 0 0 15px rgba(5, 217, 232, 0.3), 0 0 10px rgba(5, 217, 232, 0.5);
+}
